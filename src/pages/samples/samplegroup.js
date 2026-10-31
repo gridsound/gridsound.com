@@ -49,7 +49,7 @@ class gscoSamplegroup extends gsui0ne {
 			click: this.#onclick.bind( this ),
 			dblclick: this.#dblclick.bind( this ),
 		} );
-		this.$this.$listen( {
+		this.$listen( {
 			[ GSEV_SAMPLE_CLONEMP3 ]: d => this.#cloneToMp3( ...d.$args ),
 			[ GSEV_SAMPLE_CONVERTMP3 ]: d => this.#convertToMp3( ...d.$args ),
 			[ GSEV_SAMPLE_DELETED ]: d => ( this.#sampleDeleted( d.$target ), true ),
@@ -66,7 +66,7 @@ class gscoSamplegroup extends gsui0ne {
 	$attributeChanged( prop, val ) {
 		switch ( prop ) {
 			case "name": this.$elements.$name.$text( val ); break;
-			case "order": this.$this.$css( "order", val ); break;
+			case "order": this.$css( "order", val ); break;
 		}
 	}
 	$onmessage( msg, val ) {
@@ -147,7 +147,7 @@ class gscoSamplegroup extends gsui0ne {
 					} )
 					.$message( GSEV_SAMPLE_DRAW, smp.$waves );
 				this.#updateInfo();
-				this.$this.$dispatch( GSCO_SAMPLES_UPDATE_STORAGE );
+				this.$dispatch( GSCO_SAMPLES_UPDATE_STORAGE );
 			} )
 			.catch( err => $popup.$alert( GSTX.$uploadErr, err.msg ) );
 	}
@@ -157,7 +157,7 @@ class gscoSamplegroup extends gsui0ne {
 			.then( smp => {
 				this.#incrOrder( smp.$order, +1 );
 				this.#addSamples( [ smp ] );
-				this.$this.$dispatch( GSCO_SAMPLES_UPDATE_STORAGE );
+				this.$dispatch( GSCO_SAMPLES_UPDATE_STORAGE );
 			} )
 			.catch( err => $popup.$alert( GSTX.$uploadErr, err.msg ) );
 	}
@@ -196,19 +196,19 @@ class gscoSamplegroup extends gsui0ne {
 	}
 	#clickRename() {
 		this.$elements.$menuBtn.$loading( true );
-		return $popup.$prompt( GSTX.$samplesMvGroup, "", this.$this.$getAttr( "name" ) )
+		return $popup.$prompt( GSTX.$samplesMvGroup, "", this.$getAttr( "name" ) )
 			.then( name => {
-				if ( !name || name === this.$this.$getAttr( "name" ) ) {
+				if ( !name || name === this.$getAttr( "name" ) ) {
 					throw "";
 				}
 				return name;
 			} )
-			.then( name => gsapiClient.$renameSamplegroup( this.$this.$dataId(), name ) )
-			.then( name => this.$this.$setAttr( "name", name ) )
+			.then( name => gsapiClient.$renameSamplegroup( this.$dataId(), name ) )
+			.then( name => this.$setAttr( "name", name ) )
 			.finally( () => this.$elements.$menuBtn.$loading( false ) );
 	}
 	#clickExpand() {
-		this.$this.$togAttr( "open" );
+		this.$togAttr( "open" );
 	}
 	#clickRecord() {
 		this.$elements.$recordBtn.$loading( true );
@@ -220,8 +220,8 @@ class gscoSamplegroup extends gsui0ne {
 		).then( b => {
 			if ( b ) {
 				this.$elements.$menuBtn.$loading( true );
-				gsapiClient.$deleteSamplegroup( this.$this.$dataId() )
-					.then( () => this.$this.$empty().$dispatch( GSCO_SAMPLEGROUP_DELETED ).$remove() )
+				gsapiClient.$deleteSamplegroup( this.$dataId() )
+					.then( () => this.$empty().$dispatch( GSCO_SAMPLEGROUP_DELETED ).$remove() )
 					.finally( () => this.$elements.$menuBtn.$loading( false ) );
 			}
 		} );
@@ -239,7 +239,7 @@ class gscoSamplegroup extends gsui0ne {
 				} ) );
 			} )
 			.then( arr => gsapiClient.$addSamples(
-				this.$this.$dataId(),
+				this.$dataId(),
 				arr.map( ( [ buf, paths ], i ) => ( {
 					$file: filesSave[ i ],
 					$wave0: paths[ 0 ],
@@ -291,7 +291,7 @@ class gscoSamplegroup extends gsui0ne {
 					} )
 					.$message( GSEV_SAMPLE_DRAW, smp.$waves );
 				this.#updateInfo();
-				this.$this.$dispatch( GSCO_SAMPLES_UPDATE_STORAGE );
+				this.$dispatch( GSCO_SAMPLES_UPDATE_STORAGE );
 			} )
 			.finally( () => bufEdit.$rmAttr( "saving" ) );
 	}
@@ -302,7 +302,7 @@ class gscoSamplegroup extends gsui0ne {
 				const paths = gsuiWaveform.$getPathChans( buf, 512, 256 );
 
 				blob.name = name;
-				return gsapiClient.$addSamples( this.$this.$dataId(), [ {
+				return gsapiClient.$addSamples( this.$dataId(), [ {
 					$file: blob,
 					$wave0: paths[ 0 ],
 					$wave1: paths[ 1 ],
@@ -334,7 +334,7 @@ class gscoSamplegroup extends gsui0ne {
 				.$message( GSEV_API_PROMISE, "delete", gsapiClient.$deleteSample )
 		) );
 		this.#updateInfo();
-		this.$this.$dispatch( GSEV_SAMPLE_ADDED );
+		this.$dispatch( GSEV_SAMPLE_ADDED );
 	}
 }
 
