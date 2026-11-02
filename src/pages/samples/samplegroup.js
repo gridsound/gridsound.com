@@ -123,11 +123,9 @@ class gscoSamplegroup extends gsui0ne {
 		let blob;
 
 		return fetch( url )
-			.then( res => res.arrayBuffer() )
-			.then( arr => gswaContext.$decodeAudioData( arr ) )
+			.then( res => gswaContext.$decodeAudioData( res ) )
 			.then( buf => gswaBufferToFile.$convert( buf, "mp3" ) )
-			.then( blobby => ( blob = blobby ).arrayBuffer() )
-			.then( arr => gscoSamplegroup.#getBufData( arr ) )
+			.then( blobby => gscoSamplegroup.#getBufData( blob = blobby ) )
 			.then( ( [ buf, p01, p23 ] ) => ( {
 				$idsample: smpId,
 				$file: blob,
@@ -239,10 +237,7 @@ class gscoSamplegroup extends gsui0ne {
 			.then( files => {
 				this.$elements.$addSampleBtn.$loading( true );
 				filesSave = files;
-				return Promise.all( files.map( f => {
-					return f.arrayBuffer()
-						.then( arr => gscoSamplegroup.#getBufData( arr ) );
-				} ) );
+				return Promise.all( files.map( gscoSamplegroup.#getBufData ) );
 			} )
 			.then( arr => gsapiClient.$addSamples(
 				this.$dataId(),
@@ -275,8 +270,7 @@ class gscoSamplegroup extends gsui0ne {
 		let blob;
 
 		gswaBufferToFile.$convert( buf, newFormat )
-			.then( blobby => ( blob = blobby ).arrayBuffer() )
-			.then( arr => gscoSamplegroup.#getBufData( arr ) )
+			.then( blobby => gscoSamplegroup.#getBufData( blob = blobby ) )
 			.then( ( [ buf2, p01, p23 ] ) => {
 				blob.name = smp.$getAttr( "name" );
 				return gsapiClient.$updateSample( {
