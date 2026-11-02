@@ -78,7 +78,11 @@ class gscoSamplegroup extends gsui0ne {
 	// .........................................................................
 	static #getBufData( arr ) {
 		return gswaContext.$decodeAudioData( arr )
-			.then( buf => [ buf, gsuiWaveform.$getPathChans( buf, 512, 256 ) ] );
+			.then( buf => [
+				buf,
+				gsuiWaveform.$getPathChans( buf, 512, 256 ),
+				gsuiWaveform.$getPathChans( buf, 40, 10 ),
+			] );
 	}
 	#updateInfo() {
 		let nbSmp = 0;
@@ -124,13 +128,15 @@ class gscoSamplegroup extends gsui0ne {
 			.then( buf => gswaBufferToFile.$convert( buf, "mp3" ) )
 			.then( blobby => ( blob = blobby ).arrayBuffer() )
 			.then( arr => gscoSamplegroup.#getBufData( arr ) )
-			.then( ( [ buf, paths ] ) => ( {
+			.then( ( [ buf, p01, p23 ] ) => ( {
 				$idsample: smpId,
 				$file: blob,
 				$nbchannels: buf.numberOfChannels,
 				$duration: buf.duration,
-				$wave0: paths[ 0 ],
-				$wave1: paths[ 1 ],
+				$wave0: p01[ 0 ],
+				$wave1: p01[ 1 ],
+				$wave2: p23[ 0 ],
+				$wave3: p23[ 1 ],
 			} ) );
 	}
 	#convertToMp3( smpId, url ) {
@@ -240,10 +246,12 @@ class gscoSamplegroup extends gsui0ne {
 			} )
 			.then( arr => gsapiClient.$addSamples(
 				this.$dataId(),
-				arr.map( ( [ buf, paths ], i ) => ( {
+				arr.map( ( [ buf, p01, p23 ], i ) => ( {
 					$file: filesSave[ i ],
-					$wave0: paths[ 0 ],
-					$wave1: paths[ 1 ],
+					$wave0: p01[ 0 ],
+					$wave1: p01[ 1 ],
+					$wave2: p23[ 0 ],
+					$wave3: p23[ 1 ],
 					$duration: buf.duration,
 					$nbchannels: buf.numberOfChannels,
 				} ) ),
@@ -269,15 +277,17 @@ class gscoSamplegroup extends gsui0ne {
 		gswaBufferToFile.$convert( buf, newFormat )
 			.then( blobby => ( blob = blobby ).arrayBuffer() )
 			.then( arr => gscoSamplegroup.#getBufData( arr ) )
-			.then( ( [ buf2, paths ] ) => {
+			.then( ( [ buf2, p01, p23 ] ) => {
 				blob.name = smp.$getAttr( "name" );
 				return gsapiClient.$updateSample( {
 					$idsample: smp.$dataId(),
 					$file: blob,
 					$nbchannels: buf2.numberOfChannels,
 					$duration: buf2.duration,
-					$wave0: paths[ 0 ],
-					$wave1: paths[ 1 ],
+					$wave0: p01[ 0 ],
+					$wave1: p01[ 1 ],
+					$wave2: p23[ 0 ],
+					$wave3: p23[ 1 ],
 				} );
 			} )
 			.then( smp => {
@@ -299,13 +309,16 @@ class gscoSamplegroup extends gsui0ne {
 		gswaBufferToFile.$convert( buf, "wav" )
 			.then( blob => {
 				const name = d.$target.$closest( "gsui-sample" ).$getAttr( "name" );
-				const paths = gsuiWaveform.$getPathChans( buf, 512, 256 );
+				const p01 = gsuiWaveform.$getPathChans( buf, 512, 256 );
+				const p23 = gsuiWaveform.$getPathChans( buf, 40, 10 );
 
 				blob.name = name;
 				return gsapiClient.$addSamples( this.$dataId(), [ {
 					$file: blob,
-					$wave0: paths[ 0 ],
-					$wave1: paths[ 1 ],
+					$wave0: p01[ 0 ],
+					$wave1: p01[ 1 ],
+					$wave2: p23[ 0 ],
+					$wave3: p23[ 1 ],
 					$duration: buf.duration,
 					$nbchannels: buf.numberOfChannels,
 				} ] );

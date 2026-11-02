@@ -73,7 +73,7 @@ class gscoSamples {
 		this.#empty();
 		DOM.samplesPageRefresh.$loading( true );
 		DOM.samplesPage.$addAttr( "data-loading" );
-		return gsapiClient.$getSamples()
+		return gsapiClient.$getSamplesHeavy()
 			.then( grps => {
 				DOM.samplesPageGroups.$append( ...grps.map( g => {
 					return $( "<gsco-samplegroup>" ).$setAttr( {
