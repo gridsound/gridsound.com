@@ -110,12 +110,14 @@ class gscoSamplegroup extends gsui0ne {
 						duration: smp.$duration,
 						size: smp.$size,
 						name: smp.$name,
+						bpm: smp.$bpm,
 						created: smp.$created,
 						updated: smp.$updated,
 					} )
 					.$message( GSEV_SAMPLE_DRAW, smp.$waves )
 					.$message( GSEV_API_PROMISE, "rename", gsapiClient.$renameSample )
 					.$message( GSEV_API_PROMISE, "delete", gsapiClient.$deleteSample )
+					.$message( GSEV_API_PROMISE, "editbpm", gsapiClient.$editSampleBPM )
 			)
 		);
 		this.#updateInfo();
@@ -333,13 +335,14 @@ class gscoSamplegroup extends gsui0ne {
 					duration: smp.$duration,
 					size: smp.$size,
 					name: smp.$name,
-					desc: smp.$desc,
+					bpm: smp.$bpm,
 					created: smp.$created,
 					updated: smp.$updated,
 				} )
 				.$message( GSEV_SAMPLE_DRAW, smp.$waves )
 				.$message( GSEV_API_PROMISE, "rename", gsapiClient.$renameSample )
 				.$message( GSEV_API_PROMISE, "delete", gsapiClient.$deleteSample )
+				.$message( GSEV_API_PROMISE, "editbpm", gsapiClient.$editSampleBPM )
 		) );
 		this.#updateInfo();
 		this.$dispatch( GSEV_SAMPLE_ADDED );
