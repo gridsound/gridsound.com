@@ -11,6 +11,7 @@ class gscoHome {
 		} );
 	}, .2 );
 
+	// .........................................................................
 	constructor() {
 		Object.seal( this );
 		DOM[ "homePage-trySynth-joystick" ].$listen( {

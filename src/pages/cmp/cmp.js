@@ -3,6 +3,7 @@
 class gscoCmp {
 	#id = null;
 
+	// .........................................................................
 	constructor() {
 		Object.seal( this );
 		DOM.cmpPageDesc.$append( gscoPartialEditText.$createForm( {

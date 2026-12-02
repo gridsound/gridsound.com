@@ -6,6 +6,7 @@ const GSCO_SAMPLES_UPDATE_STORAGE = 6;
 class gscoSamplegroup extends gsui0ne {
 	#nbSmp = 0;
 
+	// .........................................................................
 	constructor() {
 		const popId = GSUuuid();
 

@@ -7,6 +7,7 @@ class gscoUser {
 	#cmpsLiked = null;
 	#cmpsDeleted = null;
 
+	// .........................................................................
 	constructor() {
 		Object.seal( this );
 		DOM.userPage.$listen( {

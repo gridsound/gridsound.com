@@ -33,6 +33,7 @@ class gscoMain {
 		/^#\/forgotPassword$/u,
 	] );
 
+	// .........................................................................
 	constructor() {
 		const onscroll = this.#onscroll.bind( this );
 
