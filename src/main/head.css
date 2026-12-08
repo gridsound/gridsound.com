@@ -115,7 +115,7 @@
 }
 #root[ user-noauth ] #headUser,
 #root[ user-noauth ] #headMenuBtn,
-#root[ user-nopremium ] #headSamples {
+#root[ user-noauth ] #headSamples {
 	display: none;
 }
 #headMenuBtn {
